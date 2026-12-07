@@ -1,0 +1,796 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>CHEM 107 Mock Final</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: sticky exam header; one question card beside a bubble-sheet navigator (stacks on phones); results page with topic breakdown and review list. */
+:root{
+  --bg:#f3f5f9; --surface:#ffffff; --ink:#14213d; --muted:#586379; --line:#d6dce8;
+  --accent:#2f4fd0; --accent-soft:#e3e8fb; --on-accent:#ffffff;
+  --good:#1c7f55; --good-soft:#e0f3e9; --bad:#b8372a; --bad-soft:#fae3e0;
+  --flag:#a86a0c; --flag-soft:#faefd6;
+  --font-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --gutter-l:max(16px,env(safe-area-inset-left,0px)); --gutter-r:max(16px,env(safe-area-inset-right,0px));
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e1320; --surface:#161d2f; --ink:#e7ecf6; --muted:#9aa6bd; --line:#2a3552;
+  --accent:#8aa2ff; --accent-soft:#1d2850; --on-accent:#0e1320;
+  --good:#5fcf9a; --good-soft:#12362a; --bad:#ff8f82; --bad-soft:#3c1e1b;
+  --flag:#e9b95c; --flag-soft:#392e14; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1320; --surface:#161d2f; --ink:#e7ecf6; --muted:#9aa6bd; --line:#2a3552;
+  --accent:#8aa2ff; --accent-soft:#1d2850; --on-accent:#0e1320;
+  --good:#5fcf9a; --good-soft:#12362a; --bad:#ff8f82; --bad-soft:#3c1e1b;
+  --flag:#e9b95c; --flag-soft:#392e14; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.5;
+  padding-left:var(--gutter-l);padding-right:var(--gutter-r);padding-block:0 48px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--surface)}
+h1,h2,h3{margin:0;text-wrap:balance;line-height:1.2}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,.nb:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.mono{font-family:var(--font-mono)}
+.eyebrow{font-family:var(--font-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.wrap{max-width:1100px;margin:0 auto}
+sub,sup{line-height:0}
+
+/* header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;margin-inline:calc(-1*var(--gutter-l)) calc(-1*var(--gutter-r));
+  padding:10px var(--gutter-r) 10px var(--gutter-l);background:var(--surface);border-bottom:1px solid var(--line)}
+.top-in{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;flex-direction:column;min-width:0}
+.brand b{font-weight:600;font-size:15px}
+.top-r{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.chip{font-family:var(--font-mono);font-size:13px;padding:5px 10px;border:1px solid var(--line);border-radius:999px;background:var(--bg);font-variant-numeric:tabular-nums;white-space:nowrap}
+.chip.warn{border-color:var(--bad);color:var(--bad);background:var(--bad-soft)}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:8px 14px;font-weight:500;font-size:14px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn[disabled]{opacity:.45;cursor:default}
+.btn.ghost{background:transparent}
+.btn.flagon{background:var(--flag-soft);border-color:var(--flag);color:var(--flag)}
+
+/* start */
+.hero{padding:40px 0 16px}
+.hero h1{font-size:clamp(28px,5vw,44px);font-weight:600;letter-spacing:-.02em;margin:10px 0 12px}
+.hero p{max-width:60ch;color:var(--muted);margin:0 0 8px}
+.facts{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 28px}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.mode{text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.mode:hover{border-color:var(--accent)}
+.mode h2{font-size:20px;font-weight:600}
+.mode p{margin:0;color:var(--muted);font-size:15px}
+.mode .go{margin-top:6px;font-family:var(--font-mono);font-size:13px;color:var(--accent)}
+.topics{margin-top:28px;display:flex;gap:8px;flex-wrap:wrap}
+.tag{font-size:12.5px;padding:3px 9px;border-radius:6px;background:var(--accent-soft);color:var(--accent);font-weight:500}
+
+/* quiz */
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:20px;padding-top:20px;align-items:start}
+.qcard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;min-width:0}
+.qhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.qnum{font-family:var(--font-mono);font-size:14px;color:var(--muted)}
+.qnum b{color:var(--ink);font-size:18px}
+.qtext{font-size:17px;margin:0 0 14px;max-width:70ch}
+.qtext p{margin:0 0 8px}
+.fig{margin:6px 0 16px;overflow-x:auto;max-width:100%}
+.fig svg{display:block;max-width:100%;height:auto}
+.fig .cap{font-size:13px;color:var(--muted);margin-top:4px}
+.data{border-collapse:collapse;font-size:15px;margin:6px 0 4px}
+.data th,.data td{border:1px solid var(--line);padding:5px 12px;text-align:left}
+.data th{background:var(--bg);font-weight:600}
+.data td.n,.data th.n{text-align:right;font-family:var(--font-mono);font-size:14px;font-variant-numeric:tabular-nums}
+.rx{font-family:var(--font-mono);font-size:14.5px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:6px 0;overflow-x:auto;white-space:pre;max-width:100%}
+.opts{display:flex;flex-direction:column;gap:9px;margin:0;padding:0;list-style:none}
+.opt{width:100%;display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;align-items:center;text-align:left;
+  background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:10px 14px;min-height:50px}
+.opt:hover:not([disabled]){border-color:var(--accent);background:var(--accent-soft)}
+.opt[disabled]{cursor:default}
+.bubble{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--muted);display:grid;place-items:center;
+  font-family:var(--font-mono);font-size:13px;color:var(--muted);font-weight:500}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.sel .bubble{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.opt.ok{border-color:var(--good);background:var(--good-soft)}
+.opt.ok .bubble{background:var(--good);border-color:var(--good);color:var(--surface)}
+.opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.opt.no .bubble{background:var(--bad);border-color:var(--bad);color:var(--surface)}
+.opt .ot{min-width:0;overflow-wrap:anywhere}
+.opt svg{display:block;max-width:100%;height:auto}
+.fb{margin-top:16px;border-radius:10px;padding:14px 16px;border:1px solid var(--line);background:var(--bg)}
+.fb.ok{border-color:var(--good);background:var(--good-soft)}
+.fb.no{border-color:var(--bad);background:var(--bad-soft)}
+.fb h3{font-size:15px;margin-bottom:6px}
+.fb.ok h3{color:var(--good)} .fb.no h3{color:var(--bad)}
+.fb p{margin:0 0 6px;font-size:15px}
+.fb .calc{font-family:var(--font-mono);font-size:13.5px;overflow-x:auto}
+.ctrls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:18px}
+.ctrls .grp{display:flex;gap:10px;flex-wrap:wrap}
+.hint{font-size:12.5px;color:var(--muted);margin-top:12px}
+kbd{font-family:var(--font-mono);font-size:11.5px;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;background:var(--bg)}
+
+.side{position:sticky;top:calc(env(safe-area-inset-top,0px) + 74px);background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}
+.side h2{font-size:13px;margin-bottom:10px}
+.navgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.nb{position:relative;aspect-ratio:1;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);font-family:var(--font-mono);font-size:12px;
+  display:grid;place-items:center;padding:0;font-variant-numeric:tabular-nums}
+.nb:hover{border-color:var(--accent)}
+.nb.answered{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.nb.correct{background:var(--good);border-color:var(--good);color:var(--surface)}
+.nb.wrong{background:var(--bad);border-color:var(--bad);color:var(--surface)}
+.nb.current{outline:2px solid var(--ink);outline-offset:2px}
+.nb.flag::after{content:"";position:absolute;top:-3px;right:-3px;width:10px;height:10px;border-radius:50%;background:var(--flag);border:2px solid var(--surface)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:14px 0;font-size:12px;color:var(--muted)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px;border:1.5px solid var(--line)}
+.legend i.a{background:var(--accent);border-color:var(--accent)} .legend i.c{background:var(--good);border-color:var(--good)}
+.legend i.w{background:var(--bad);border-color:var(--bad)} .legend i.f{background:var(--flag);border-color:var(--flag)}
+.confirm{margin-top:12px;border:1px solid var(--flag);background:var(--flag-soft);border-radius:10px;padding:12px;font-size:14px}
+.confirm p{margin:0 0 10px}
+.confirm .grp{display:flex;gap:8px;flex-wrap:wrap}
+.score-live{font-size:13px;color:var(--muted);margin:0 0 12px}
+
+/* sketch pad */
+.pad{border:1px dashed var(--muted);border-radius:10px;padding:10px;background:var(--bg);max-width:420px}
+.pad canvas{display:block;width:100%;height:auto;aspect-ratio:3/2;touch-action:none;background:var(--surface);border-radius:6px;cursor:crosshair}
+.pad .row{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:12.5px;color:var(--muted);gap:8px;flex-wrap:wrap}
+.btn.sm{padding:3px 10px;font-size:12.5px}
+
+/* results */
+.res{padding-top:28px}
+.res-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px;align-items:stretch}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;min-width:0}
+.bigscore{font-family:var(--font-mono);font-size:clamp(44px,9vw,68px);font-weight:500;letter-spacing:-.03em;line-height:1;margin:8px 0 6px;font-variant-numeric:tabular-nums}
+.bigscore small{font-size:.4em;color:var(--muted);letter-spacing:0}
+.sub{color:var(--muted);font-size:14.5px;margin:0 0 4px}
+.bars{display:flex;flex-direction:column;gap:11px;margin-top:12px}
+.bar .l{display:flex;justify-content:space-between;gap:10px;font-size:14px;margin-bottom:4px}
+.bar .l span:last-child{font-family:var(--font-mono);font-size:13px;color:var(--muted)}
+.bar .t{height:9px;background:var(--bg);border-radius:5px;overflow:hidden;border:1px solid var(--line)}
+.bar .f{height:100%;background:var(--accent)}
+.bar .f.lo{background:var(--bad)} .bar .f.hi{background:var(--good)}
+.res-act{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 12px}
+.tab{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 14px;font-size:14px}
+.tab[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.rv{background:var(--surface);border:1px solid var(--line);border-left-width:5px;border-radius:10px;padding:16px 18px;margin-bottom:12px;min-width:0}
+.rv.ok{border-left-color:var(--good)} .rv.no{border-left-color:var(--bad)} .rv.skip{border-left-color:var(--flag)}
+.rv .qtext{font-size:15.5px}
+.rv .ans{display:flex;gap:8px 18px;flex-wrap:wrap;font-size:14px;margin:8px 0}
+.rv .ans b{font-family:var(--font-mono)}
+.empty{color:var(--muted);padding:20px 0}
+.rv .ans svg{height:56px;width:auto;vertical-align:middle}
+.rv .ans span{min-width:0}
+
+/* reference overlay */
+.overlay{position:fixed;inset:0;z-index:40;background:rgba(8,12,24,.55);display:flex;justify-content:center;align-items:flex-start;
+  padding:calc(env(safe-area-inset-top,0px) + 16px) var(--gutter-r) 16px var(--gutter-l);overflow:auto}
+.overlay[hidden]{display:none}
+.sheet{background:var(--surface);border:1px solid var(--line);border-radius:14px;width:100%;max-width:1040px;padding:18px 20px;min-width:0}
+.sheet-h{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.ptable{display:grid;grid-template-columns:repeat(18,minmax(46px,1fr));gap:3px;min-width:900px}
+.el{border:1px solid var(--line);border-radius:5px;padding:2px 3px;text-align:center;background:var(--bg);line-height:1.15}
+.el .z{font-family:var(--font-mono);font-size:9.5px;color:var(--muted);text-align:left}
+.el .s{font-weight:600;font-size:15px}
+.el .m{font-family:var(--font-mono);font-size:9px;color:var(--muted)}
+.el.nm{background:var(--accent-soft)} .el.mt{background:var(--bg)} .el.ng{background:var(--flag-soft)}
+.scroll-x{overflow-x:auto;max-width:100%}
+.refcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.refcols h3{font-size:14px;margin:4px 0 8px}
+.refcols ul{margin:0;padding:0;list-style:none;font-size:14px;display:flex;flex-direction:column;gap:5px}
+.refcols li{font-family:var(--font-mono);font-size:13px;overflow-wrap:anywhere}
+
+@media (max-width:860px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  .side{position:static}
+  .navgrid{grid-template-columns:repeat(9,minmax(0,1fr))}
+  .res-top{grid-template-columns:minmax(0,1fr)}
+  .qcard{padding:16px}
+}
+@media (max-width:420px){.navgrid{grid-template-columns:repeat(7,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<header class="top"><div class="top-in">
+  <div class="brand"><span class="eyebrow">CHEM 107 · Fall 2026</span><b>Mock Final Exam</b></div>
+  <div class="top-r">
+    <span class="chip" id="timer" hidden></span>
+    <span class="chip" id="progress" hidden></span>
+    <button class="btn" id="refBtn" type="button">Reference sheet</button>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <section id="start">
+    <div class="hero">
+      <span class="eyebrow">45 multiple-choice questions</span>
+      <h1>Mock Final Exam</h1>
+      <p>Every question from the printed mock final, in order, with the same answer choices. The periodic table, constants and equation sheet from the back of the booklet are one tap away in the reference sheet.</p>
+      <div class="facts">
+        <span class="chip">45 questions</span><span class="chip">120 min limit</span><span class="chip">~5.56 pts each</span><span class="chip">250 pts total</span>
+      </div>
+    </div>
+    <div class="modes">
+      <button class="mode" id="btnPractice" type="button">
+        <span class="eyebrow">Study</span><h2>Practice mode</h2>
+        <p>Answers are checked the moment you pick one, with the worked solution underneath. No timer.</p>
+        <span class="go">Start practice →</span>
+      </button>
+      <button class="mode" id="btnExam" type="button">
+        <span class="eyebrow">Simulate</span><h2>Exam mode</h2>
+        <p>120-minute countdown. No feedback until you submit. Change answers and flag questions freely, like on the bubble sheet.</p>
+        <span class="go">Start timed exam →</span>
+      </button>
+    </div>
+    <div class="topics" id="topicTags"></div>
+  </section>
+
+  <section id="quiz" hidden>
+    <div class="layout">
+      <div>
+        <div class="qcard" id="qcard"></div>
+      </div>
+      <aside class="side">
+        <h2 class="eyebrow">Answer sheet</h2>
+        <p class="score-live" id="scoreLive"></p>
+        <div class="navgrid" id="navgrid"></div>
+        <div class="legend" id="legend"></div>
+        <button class="btn primary" id="finishBtn" type="button" style="width:100%"></button>
+        <div class="confirm" id="confirmBox" hidden>
+          <p id="confirmMsg"></p>
+          <div class="grp"><button class="btn primary" id="confirmYes" type="button">Yes, finish</button><button class="btn" id="confirmNo" type="button">Keep working</button></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="results" class="res" hidden><div id="resBody"></div></section>
+</main>
+
+<div class="overlay" id="ref" hidden role="dialog" aria-modal="true" aria-label="Reference sheet">
+  <div class="sheet">
+    <div class="sheet-h">
+      <h2 style="font-size:18px">Reference sheet</h2>
+      <div style="display:flex;gap:8px;flex-wrap:wrap" id="refTabs">
+        <button class="tab" data-t="pt" aria-pressed="true" type="button">Periodic table</button>
+        <button class="tab" data-t="eq" aria-pressed="false" type="button">Equations &amp; constants</button>
+        <button class="tab" data-t="sol" aria-pressed="false" type="button">Solubility &amp; ions</button>
+        <button class="btn" id="refClose" type="button">Close</button>
+      </div>
+    </div>
+    <div id="refBody"></div>
+  </div>
+</div>
+<script>
+/* ---------- SVG helpers (strokes and text use currentColor so both themes work) ---------- */
+const bond=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>`;
+const atom=(x,y,s,sz)=>`<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-size="${sz||15}" font-family="IBM Plex Sans,sans-serif" fill="currentColor">${s}</text>`;
+const dot=(x,y)=>`<circle cx="${x}" cy="${y}" r="1.7" fill="currentColor"/>`;
+const lp=(x,y,d,r)=>{r=r||12;const s=3.6;
+  if(d==='u')return dot(x-s,y-r)+dot(x+s,y-r);
+  if(d==='d')return dot(x-s,y+r)+dot(x+s,y+r);
+  if(d==='l')return dot(x-r,y-s)+dot(x-r,y+s);
+  return dot(x+r,y-s)+dot(x+r,y+s);};
+const svg=(w,h,body,label)=>`<svg viewBox="0 0 ${w} ${h}" width="${w}" role="img" aria-label="${label}">${body}</svg>`;
+
+const F2a=svg(150,100,
+  bond(73,31,73,46)+bond(77,31,77,46)+bond(70,62,47,77)+bond(80,62,103,77)+
+  atom(75,20,'O')+lp(75,20,'l')+lp(75,20,'r')+atom(75,55,'C')+atom(40,84,'H')+atom(110,84,'H'),
+  'Structure with a carbon double-bonded to oxygen and two hydrogens on carbon');
+const F2b=svg(170,100,
+  bond(45,40,45,24)+bond(37,53,21,55)+bond(45,60,45,78)+bond(54,53,91,55)+bond(107,52,126,46)+bond(100,64,100,82)+
+  atom(45,50,'C')+atom(45,14,'H')+atom(12,56,'H')+atom(45,88,'H')+atom(100,56,'N')+lp(100,56,'u')+atom(135,43,'H')+atom(100,92,'H'),
+  'Structure with a carbon bonded to three hydrogens and to a nitrogen that carries two hydrogens and a lone pair');
+const F2c=svg(190,100,
+  bond(35,40,35,24)+bond(35,60,35,76)+bond(27,54,14,56)+bond(43,51,87,52)+bond(103,52,147,51)+
+  bond(155,40,155,24)+bond(155,60,155,76)+bond(163,54,176,56)+
+  atom(35,50,'C')+atom(35,14,'H')+atom(35,86,'H')+atom(7,57,'H')+atom(95,52,'O')+lp(95,52,'u')+lp(95,52,'d')+
+  atom(155,50,'C')+atom(155,14,'H')+atom(155,86,'H')+atom(183,57,'H'),
+  'Structure with an oxygen bonded to two carbons, each carbon carrying three hydrogens');
+
+const F39=svg(240,150,
+  bond(52,52,108,52)+bond(52,58,108,58)+bond(132,52,188,52)+bond(132,58,188,58)+bond(120,68,120,106)+
+  atom(120,55,'I',17)+lp(120,55,'u',13)+atom(40,55,'O',17)+lp(40,55,'u',13)+lp(40,55,'d',13)+
+  atom(200,55,'O',17)+lp(200,55,'u',13)+lp(200,55,'d',13)+
+  atom(120,118,'O',17)+lp(120,118,'l',13)+lp(120,118,'r',13)+lp(120,118,'d',13),
+  'Lewis structure of iodine bonded to three oxygens: two double bonds and one single bond, iodine with one lone pair');
+
+const F11=(()=>{const X=[70,190,310],Y=v=>205-v/8000*180;
+  const line=(vals,c)=>`<polyline points="${vals.map((v,i)=>X[i]+','+Y(v).toFixed(1)).join(' ')}" fill="none" stroke="${c}" stroke-width="2"/>`;
+  let g='';for(let v=0;v<=8000;v+=2000){g+=`<line x1="52" y1="${Y(v)}" x2="332" y2="${Y(v)}" stroke="currentColor" stroke-opacity=".18"/>`+
+    `<text x="46" y="${Y(v)}" text-anchor="end" dominant-baseline="central" font-size="11" fill="currentColor" font-family="IBM Plex Mono,monospace">${v}</text>`;}
+  g+=X.map((x,i)=>`<text x="${x}" y="222" text-anchor="middle" font-size="11" fill="currentColor" font-family="IBM Plex Mono,monospace">${i+1}</text>`).join('');
+  g+=line([496,4562,6910],'#3c9a5f')+line([578,1817,2745],'#2f7fc1')+line([738,1451,7733],'#e0602d');
+  g+=`<text x="232" y="112" font-size="17" font-weight="600" fill="currentColor" font-family="IBM Plex Sans,sans-serif">A</text>`;
+  g+=`<text x="200" y="242" text-anchor="middle" font-size="11.5" fill="currentColor" font-family="IBM Plex Sans,sans-serif">Number of electrons removed</text>`;
+  g+=`<text transform="translate(12 120) rotate(-90)" text-anchor="middle" font-size="11.5" fill="currentColor" font-family="IBM Plex Sans,sans-serif">Ionization energy (kJ/mol)</text>`;
+  return svg(350,250,g,'Line chart of the first three ionization energies for sodium, magnesium and aluminum; curve A is labeled');})();
+
+/* schematic phase diagram for the Q10 explanation (log pressure axis) */
+const PD=(()=>{const tx=T=>40+(T-140)/160*260,py=P=>190-(Math.log10(P)+1)/3*170;
+  const tp=[tx(152),py(.37)],cp=[tx(289.7),py(57.6)],mp=[tx(161.3),py(1)],bp=[tx(165),py(1)];
+  let g=`<line x1="40" y1="190" x2="310" y2="190" stroke="currentColor"/><line x1="40" y1="190" x2="40" y2="14" stroke="currentColor"/>`;
+  g+=`<path d="M${tp[0]} ${tp[1]} L${mp[0]} ${mp[1]} L${mp[0]+16} 20" fill="none" stroke="#2f7fc1" stroke-width="2"/>`;
+  g+=`<path d="M${tp[0]} ${tp[1]} L${bp[0]} ${bp[1]} Q 180 70 ${cp[0]} ${cp[1]}" fill="none" stroke="#e0602d" stroke-width="2"/>`;
+  g+=`<path d="M${tp[0]} ${tp[1]} Q ${tp[0]-9} ${tp[1]+18} ${tp[0]-15} 190" fill="none" stroke="#3c9a5f" stroke-width="2"/>`;
+  const x158=tx(158),y02=py(.2);
+  g+=`<line x1="${x158}" y1="190" x2="${x158}" y2="${y02-70}" stroke="currentColor" stroke-dasharray="4 3" stroke-opacity=".6"/>`;
+  g+=`<circle cx="${x158}" cy="${y02}" r="4.5" fill="currentColor"/>`;
+  g+=`<circle cx="${tp[0]}" cy="${tp[1]}" r="3.5" fill="currentColor"/><circle cx="${cp[0]}" cy="${cp[1]}" r="3.5" fill="currentColor"/>`;
+  const t=(x,y,s,a)=>`<text x="${x}" y="${y}" font-size="11" fill="currentColor" font-family="IBM Plex Sans,sans-serif" text-anchor="${a||'start'}">${s}</text>`;
+  g+=t(150,150,'Gas')+t(36,60,'Solid','start')+t(112,76,'Liquid')+t(tp[0]+8,tp[1]+14,'triple pt')+t(cp[0],cp[1]-8,'critical pt','end');
+  g+=t(x158+6,y02+4,'start: 0.2 atm, 158 K')+t(40,206,'Temperature (K) →')+`<text transform="translate(12 150) rotate(-90)" font-size="11" fill="currentColor" font-family="IBM Plex Sans,sans-serif">Pressure (atm, log scale) →</text>`;
+  return svg(320,214,g,'Schematic phase diagram of X with a dashed vertical line at 158 K crossing the liquid-gas curve first');})();
+
+const Q=[];
+const rx=s=>`<div class="rx">${s}</div>`;
+
+Q.push({t:'Thermochemistry',
+q:`<p>How much energy does it take to warm 15 g of water from 5 °C to 105 °C?</p>
+<table class="data"><tr><td>C<sub>liq</sub></td><td class="n">4.184 J/(g·°C)</td></tr><tr><td>C<sub>gas</sub></td><td class="n">2.03 J/(g·°C)</td></tr><tr><td>T<sub>boil</sub></td><td class="n">100 °C</td></tr><tr><td>ΔH<sub>vap</sub></td><td class="n">2260 J/g</td></tr></table>`,
+o:['4.18 kJ','40.0 kJ','3.04 kJ','33.9 kJ'],a:1,
+e:`<p>Three pieces, added together:</p><p class="calc">Warm liquid 5→100 °C: 15 × 4.184 × 95 = 5,962 J<br>Vaporize at 100 °C: 15 × 2260 = 33,900 J<br>Warm steam 100→105 °C: 15 × 2.03 × 5 = 152 J<br>Total ≈ 40,014 J = 40.0 kJ</p>`});
+
+Q.push({t:'Bonding & IMFs',
+q:`<p>Which of the following species is capable of <b>hydrogen bonding</b> as a pure substance?</p>`,
+o:[F2a,F2b,F2c,'All of these.'],a:1,
+e:`<p>Hydrogen bonding in a pure substance needs an H bonded directly to N, O or F. Only structure b (methylamine) has an N–H. In a) the H atoms sit on carbon, and in c) the oxygen has no H, so neither can donate a hydrogen bond to its own kind.</p>`});
+
+Q.push({t:'Thermochemistry',
+q:`<p>Given the data below, find ΔH of the following reaction: C(s, gr) + O<sub>2</sub>(g) → CO<sub>2</sub>(g).</p>
+${rx('SrO(s) + CO₂(g) → SrCO₃(s)                  ΔH = −234 kJ\n2 SrO(s) → 2 Sr(s) + O₂(g)                 ΔH = +1184 kJ\n2 SrCO₃(s) → 2 Sr(s) + 2 C(s, gr) + 3 O₂(g)  ΔH = +2440 kJ')}`,
+o:['–394 kJ','–1216 kJ','+952 kJ','+2148 kJ'],a:0,
+e:`<p>Build the target from the three equations:</p><p class="calc">Eq 3 reversed and halved: Sr + C + 3/2 O₂ → SrCO₃   ΔH = −1220 kJ<br>Eq 1 reversed: SrCO₃ → SrO + CO₂   ΔH = +234 kJ<br>Eq 2 halved: SrO → Sr + ½ O₂   ΔH = +592 kJ<br>Sum: C + O₂ → CO₂   ΔH = −1220 + 234 + 592 = −394 kJ</p>`});
+
+Q.push({t:'Equilibrium',
+q:`<p>For the reaction below at equilibrium, if temperature is increased, the value of K will _________. If the volume is increased, the equilibrium will shift to the _______ to compensate for the change.</p>${rx('2 NO₂(g) ⇌ N₂O₄(g)      ΔH = −57.2 kJ')}`,
+o:['increase, right','increase, left','decrease, right','decrease, left'],a:3,
+e:`<p>The forward reaction is exothermic, so heating favors the reverse direction and K <b>decreases</b>. Raising the volume lowers the pressure, and the system shifts toward the side with more moles of gas: 2 NO₂ on the <b>left</b>.</p>`});
+
+Q.push({t:'Kinetics',
+q:`<p>What is the reaction order with respect to ClO<sub>2</sub>(aq)?</p>${rx('2 ClO₂(aq) + 2 OH⁻(aq) → ClO₃⁻(aq) + ClO₂⁻(aq) + H₂O(l)')}
+<table class="data"><tr><th>Trial</th><th class="n">[ClO₂] (M)</th><th class="n">[OH⁻] (M)</th><th class="n">Rate (M/s)</th></tr>
+<tr><td>1</td><td class="n">0.012</td><td class="n">0.012</td><td class="n">2.0 × 10⁻⁴</td></tr>
+<tr><td>2</td><td class="n">0.018</td><td class="n">0.012</td><td class="n">3.0 × 10⁻⁴</td></tr>
+<tr><td>3</td><td class="n">0.012</td><td class="n">0.024</td><td class="n">8.0 × 10⁻⁴</td></tr></table>`,
+o:['Zeroth order','First order','Second order','Cannot be determined'],a:1,
+e:`<p>Compare trials 1 and 2, where [OH⁻] is constant. [ClO₂] goes up by 0.018/0.012 = 1.5× and the rate goes up by 3.0/2.0 = 1.5×. Rate ∝ [ClO₂]¹, so the reaction is <b>first order</b> in ClO₂. (Trials 1 and 3 show second order in OH⁻: 2× concentration gives 4× rate.)</p>`});
+
+Q.push({t:'Kinetics',
+q:`<p>The elementary steps for the formation of nitrogen and water from nitric oxide and hydrogen are given below. What is the overall rate law for this reaction?</p>
+${rx('2 NO(g) → N₂O₂(g)                slow\nN₂O₂(g) + H₂(g) → N₂O(g) + H₂O(g)   fast\nN₂O(g) + H₂(g) → N₂(g) + H₂O(g)     fast')}`,
+o:['Rate = k[NO]<sup>2</sup>','Rate = k[NO][H<sub>2</sub>]','Rate = k[NO]<sup>2</sup>[H<sub>2</sub>]','Rate = k[NO]<sup>2</sup>[H<sub>2</sub>]<sup>2</sup>'],a:0,
+e:`<p>The slow step sets the rate, and for an elementary step the exponents equal the coefficients: 2 NO → N₂O₂ gives Rate = k[NO]². Hydrogen only reacts in the fast steps, so it does not appear.</p>`});
+
+Q.push({t:'Thermodynamics',
+q:`<p>For which process is ΔS negative?</p>`,
+o:['Evaporation of 1 mol of CCl<sub>4</sub>(l)','Compressing 1 mole of Ne at constant temperature from 1.5 L to 0.5 L','Mixing 5 mL ethanol with 25 mL of water','Raising the temperature of 100 g Cu from 275 K to 295 K'],a:1,
+e:`<p>Squeezing a gas into a smaller volume leaves its particles fewer positions to occupy, so entropy falls (ΔS &lt; 0). Evaporation, mixing and heating all increase disorder.</p>`});
+
+Q.push({t:'Stoichiometry',
+q:`<p>Which of the following substances contains the greatest mass of carbon?</p>`,
+o:['100 g CH<sub>4</sub>','100 g CCl<sub>4</sub>','100 g C<sub>2</sub>H<sub>4</sub>','100 g CH<sub>2</sub>Cl<sub>2</sub>'],a:2,
+e:`<p>Compare the mass fraction of carbon in each:</p><p class="calc">CH₄: 12.01/16.04 = 74.9%<br>CCl₄: 12.01/153.8 = 7.8%<br>C₂H₄: 24.02/28.05 = 85.6%  ← most (85.6 g C in 100 g)<br>CH₂Cl₂: 12.01/84.93 = 14.1%</p>`});
+
+Q.push({t:'Atoms & matter',
+q:`<p>A cation of the most common isotope of gold, <sup>197</sup>Au<sup>+</sup>, has __________ protons, __________ neutrons, and __________ electrons.</p>`,
+o:['118, 79, 78','79, 118, 78','79, 197, 79','118, 197, 79'],a:1,
+e:`<p>Gold is element 79, so 79 protons. Neutrons = mass number − protons = 197 − 79 = 118. The +1 cation has lost one electron: 79 − 1 = 78.</p>`});
+
+Q.push({t:'Bonding & IMFs',pad:true,
+q:`<p>Use the information in the table below to sketch a phase diagram of unknown element X (the pad below is your blank space). Then use the phase diagram to answer the following question.</p>
+<table class="data"><tr><th>Normal Melting Point</th><td class="n">161.3 K</td></tr><tr><th>Normal Boiling Point</th><td class="n">165.0 K</td></tr><tr><th>Triple Point</th><td class="n">0.37 atm, 152.0 K</td></tr><tr><th>Critical Point</th><td class="n">57.6 atm, 289.7 K</td></tr></table>`,
+qtail:`<p style="margin-top:14px">Fill in the blank: When a sample of X starting at 0.2 atm and 158 K is compressed (increased pressure) at constant temperature, the first phase change observed is ________.</p>`,
+o:['Sublimation','Melting','Freezing','Condensation'],a:3,
+efig:PD,
+e:`<p>0.2 atm is below the triple-point pressure, but 158 K is above the triple-point temperature (152 K). So X is a gas at the start and the vertical path at 158 K never meets the solid–gas line. Going up in pressure, the path reaches the liquid–gas curve first (the vapor pressure at 158 K is between 0.37 atm and 1 atm), so the gas <b>condenses</b>. It would only freeze at a higher pressure, after the sample is already liquid.</p>`});
+
+Q.push({t:'Atoms & matter',
+q:`<p>The graph shows the first 3 ionization energies for Na, Mg, and Al. Which element is represented by the labeled curve A?</p>`,
+fig:F11,
+o:['Na','Mg','Al','Cannot be determined from the data'],a:1,
+e:`<p>Curve A has a huge jump between the 2nd and 3rd ionization energies. That happens when the third electron must come from a noble-gas core: Mg²⁺ → Mg³⁺ (IE₃ ≈ 7733 kJ/mol vs IE₂ ≈ 1451). Na jumps after the first electron (green) and Al climbs steadily (blue).</p>`});
+
+Q.push({t:'Gases',
+q:`<p>Consider a balloon filled with helium, He (MM: 4.00 g/mol), and a balloon filled with oxygen, O<sub>2</sub> (MM: 32.00 g/mol). The balloons have been filled to identical volumes under identical temperature and pressure conditions. Both gases may be considered to be ideal. Which of the following statements is true?</p>`,
+o:['When the temperature of both balloons decreases, the volume of both balloons increases.','The helium balloon contains more moles of gas than the oxygen balloon.','The weight of the helium balloon is lighter than the weight of the oxygen balloon.','When the pressure of both balloons increases, the volume of the two balloons increases.'],a:2,
+e:`<p>Same V, T and P means the same number of moles (Avogadro). Equal moles of He (4.00 g/mol) weigh far less than equal moles of O₂ (32.00 g/mol), so c is true. Cooling a gas shrinks it and raising pressure compresses it, so a and d are false.</p>`});
+
+Q.push({t:'Gases',
+q:`<p>Which of the following gases will have the highest average molecular speed?</p>`,
+o:['0.100 mol Ar (39.95 g/mol) at 300 K in a 1 L container','0.100 mol Ne (20.18 g/mol) at 400 K in a 1 L container','0.100 mol Kr (83.80 g/mol) at 300 K in a 1 L container','0.100 mol He (4.00 g/mol) at 400 K in a 1 L container'],a:3,
+e:`<p>Average speed scales with √(T/MM); amount and container size do not matter.</p><p class="calc">Ar: 300/39.95 = 7.5<br>Ne: 400/20.18 = 19.8<br>Kr: 300/83.80 = 3.6<br>He: 400/4.00 = 100  ← fastest</p>`});
+
+Q.push({t:'Thermochemistry',
+q:`<p>The molar enthalpy of combustion (ΔH<sub>rxn</sub>) for propane C<sub>3</sub>H<sub>8</sub> is –2220 kJ/mol. Write and balance the chemical equation for the combustion of propane, then calculate the change in enthalpy when 12.0 g of propane (MM: 44 g/mol) is reacted with excess oxygen.</p>`,
+o:['–8140 kJ','–2220 kJ','–1110 kJ','–605 kJ'],a:3,
+e:`<p class="calc">C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O   ΔH = −2220 kJ per mol C₃H₈<br>12.0 g ÷ 44 g/mol = 0.273 mol<br>0.273 mol × (−2220 kJ/mol) = −605 kJ</p>`});
+
+Q.push({t:'Atoms & matter',
+q:`<p>What is the wavelength of light that is emitted when an excited electron in the hydrogen atom falls from n = 5 to n = 4? The photon that is emitted has 4.88 × 10<sup>–20</sup> J of energy.</p>`,
+o:['2.47 × 10<sup>5</sup> m','4.08 × 10<sup>–6</sup> m','4.90 × 10<sup>–20</sup> m','1.46 × 10<sup>–6</sup> m'],a:1,
+e:`<p>Use E = hc/λ, so λ = hc/E:</p><p class="calc">λ = (6.63×10⁻³⁴ J·s)(3.00×10⁸ m/s) / (4.88×10⁻²⁰ J) = 4.08×10⁻⁶ m</p>`});
+
+Q.push({t:'Bonding & IMFs',
+q:`<p>Draw a Lewis dot structure for SO<sub>4</sub><sup>2–</sup>. Predict the molecular geometry. What is the approximate O-S-O bond angle?</p>`,
+o:['90°','109.5°','120°','180°'],a:1,
+e:`<p>Sulfur has four bonded oxygens and no lone pairs on the central atom, so there are four electron groups. The geometry is tetrahedral and the O–S–O angle is about 109.5°.</p>`});
+
+Q.push({t:'Thermochemistry',
+q:`<p>A calorimeter contains 75.0 g of water with an initial temperature of 16.95 °C. A 53.3 g sample of iron initially at 85.58 °C is placed in the calorimeter. The final temperature is 19.68 °C. Calculate the heat capacity of the calorimeter in J/°C. The specific heat capacities of water and iron are 4.184 J/g°C and 0.444 J/g°C, respectively.</p>`,
+o:['–257 J/°C','–383 J/°C','257 J/°C','383 J/°C'],a:2,
+e:`<p>Heat lost by the iron is absorbed by the water and the calorimeter.</p><p class="calc">q(Fe) = 53.3 × 0.444 × (19.68 − 85.58) = −1559.6 J<br>q(water) = 75.0 × 4.184 × (19.68 − 16.95) = +856.7 J<br>q(cal) = 1559.6 − 856.7 = 702.9 J<br>C(cal) = 702.9 J ÷ 2.73 °C = 257 J/°C</p><p>A heat capacity is always positive.</p>`});
+
+Q.push({t:'Gases',
+q:`<p>What volume (in L) of CO<sub>2</sub> gas at 645 torr and 800. K could be produced by the decomposition of 45.0 g of CaCO<sub>3</sub>? (MM: 100.09 g/mol)</p>${rx('CaCO₃(s) → CaO(s) + CO₂(g)')}`,
+o:['0.449 L','22.4 L','25.0 L','34.8 L'],a:3,
+e:`<p class="calc">n = 45.0 / 100.09 = 0.4496 mol CO₂ (1:1)<br>P = 645 torr ÷ 760 = 0.849 atm<br>V = nRT/P = (0.4496)(0.0821)(800.) / 0.849 = 34.8 L</p>`});
+
+Q.push({t:'Solutions & reactions',
+q:`<p>When titrating 13.7 mL of 0.129 M HCl, at what volume (mL) of 0.135 M NaOH do you expect to see the equivalence point?</p>`,
+o:['0.24 mL','13.1 mL','14.3 mL','0.076 mL'],a:1,
+e:`<p>HCl and NaOH react 1:1, so at equivalence the moles match: M<sub>a</sub>V<sub>a</sub> = M<sub>b</sub>V<sub>b</sub>.</p><p class="calc">V(NaOH) = (0.129 × 13.7) / 0.135 = 13.1 mL</p>`});
+
+Q.push({t:'Stoichiometry',
+q:`<p>What is the theoretical yield of HCl (in grams) that can be produced by combining 29.3 g of PCl<sub>5</sub> with 9.14 g of H<sub>2</sub>O according to the reaction below? (Hint: Is it balanced?)</p>${rx('PCl₅ + 4 H₂O → H₃PO₄ + 5 HCl')}<table class="data"><tr><td>MM PCl<sub>5</sub></td><td class="n">208.2373 g/mol</td></tr><tr><td>MM H<sub>2</sub>O</td><td class="n">18.0152 g/mol</td></tr><tr><td>MM HCl</td><td class="n">36.4606 g/mol</td></tr></table>`,
+o:['23.1 g','25.7 g','92.4 g','103.8 g'],a:0,
+e:`<p>It is balanced (8 H, 4 O, 5 Cl on each side). Find the limiting reactant:</p><p class="calc">PCl₅: 29.3 / 208.2373 = 0.1407 mol → needs 4 × 0.1407 = 0.563 mol H₂O<br>H₂O: 9.14 / 18.0152 = 0.5074 mol → not enough, so H₂O limits<br>HCl = 0.5074 × (5/4) = 0.6342 mol × 36.4606 = 23.1 g</p>`});
+
+Q.push({t:'Solutions & reactions',
+q:`<p>If you have 4.76 g of Na<sub>2</sub>CO<sub>3</sub> (MM: 105.99 g/mol) that is dissolved to give 50.0 mL of solution, what is the molarity of the sodium ions?</p>`,
+o:['0.000898 M','0.449 M','0.898 M','1.80 M'],a:3,
+e:`<p class="calc">4.76 g / 105.99 = 0.04491 mol Na₂CO₃<br>0.04491 mol / 0.0500 L = 0.898 M Na₂CO₃<br>Each formula unit gives 2 Na⁺, so [Na⁺] = 2 × 0.898 = 1.80 M</p>`});
+
+Q.push({t:'Equilibrium',
+q:`<p>Which of the following 1 M solutions is predicted to contain the highest concentration of aqueous sulfide ions, [S<sup>2-</sup>]?</p>`,
+o:['NiS (K<sub>sp</sub> = 3.0 × 10<sup>–19</sup>)','ZnS (K<sub>sp</sub> = 2.0 × 10<sup>–25</sup>)','FeS (K<sub>sp</sub> = 6.0 × 10<sup>–19</sup>)','MnS (K<sub>sp</sub> = 3.0 × 10<sup>–14</sup>)'],a:3,
+e:`<p>All four are 1:1 salts (MS ⇌ M²⁺ + S²⁻), so [S²⁻] = √K<sub>sp</sub>. The largest K<sub>sp</sub> gives the most dissolved sulfide: MnS, √(3.0×10⁻¹⁴) ≈ 1.7×10⁻⁷ M.</p>`});
+Q.push({t:'Stoichiometry',
+q:`<p>How many oxygen atoms are in a 19.1 gram sample of manganese (IV) oxide?</p>`,
+o:['1.89 × 10<sup>–22</sup> O atoms','2 O atoms','2.65 × 10<sup>23</sup> O atoms','5.29 × 10<sup>23</sup> O atoms'],a:2,
+e:`<p>Manganese(IV) oxide is MnO₂ (MM = 54.94 + 2 × 16.00 = 86.94 g/mol).</p><p class="calc">19.1 g / 86.94 = 0.2197 mol MnO₂<br>× 2 mol O per mol MnO₂ = 0.4394 mol O<br>× 6.022×10²³ = 2.65×10²³ O atoms</p>`});
+
+Q.push({t:'Solutions & reactions',
+q:`<p>What is the net ionic equation for the balanced chemical reaction written below between aqueous solutions of ammonium sulfide and iron(III) chloride?</p>${rx('3 (NH₄)₂S(aq) + 2 FeCl₃(aq) → 6 NH₄Cl(aq) + Fe₂S₃(s)')}`,
+o:['3 (NH<sub>4</sub>)<sub>2</sub>S(aq) + 2 FeCl<sub>3</sub>(aq) → 6 NH<sub>4</sub>Cl(aq) + Fe<sub>2</sub>S<sub>3</sub>(s)','6 NH<sub>4</sub><sup>+</sup>(aq) + 6 Cl<sup>-</sup>(aq) → 6 NH<sub>4</sub>Cl(s)','6 NH<sub>4</sub><sup>+</sup>(aq) + 3 S<sup>2-</sup>(aq) + 2 Fe<sup>3+</sup>(aq) + 6 Cl<sup>-</sup>(aq) → 6 NH<sub>4</sub><sup>+</sup>(aq) + 6 Cl<sup>-</sup>(aq) + Fe<sub>2</sub>S<sub>3</sub>(s)','3 S<sup>2-</sup>(aq) + 2 Fe<sup>3+</sup>(aq) → Fe<sub>2</sub>S<sub>3</sub>(s)'],a:3,
+e:`<p>Split every aqueous ionic compound into ions, keep the solid (Fe₂S₃) whole, then cancel the spectators. NH₄⁺ and Cl⁻ appear unchanged on both sides, so only the precipitation remains: 3 S²⁻(aq) + 2 Fe³⁺(aq) → Fe₂S₃(s). Choice c is the full ionic equation, not the net one.</p>`});
+
+Q.push({t:'Bonding & IMFs',
+q:`<p>Which of the following compounds do you expect to be most polar (i.e. have the largest dipole moment)? Selected electronegativities: H = 2.1, C = 2.5, S = 2.6, Cl = 3.0, N = 3.1, F = 4.0</p>`,
+o:['SCl<sub>4</sub>','CH<sub>3</sub>CH<sub>2</sub>CH<sub>3</sub>','NH<sub>3</sub>','CF<sub>4</sub>'],a:2,
+e:`<p>CF₄ is tetrahedral, so its large C–F dipoles cancel completely. Propane's bonds are nearly nonpolar. SCl₄ is seesaw (polar), but S–Cl differs by only 0.4 in electronegativity. NH₃ is trigonal pyramidal with a lone pair, and its N–H bonds (ΔEN = 1.0) all point the same way, so it has the largest net dipole.</p>`});
+
+Q.push({t:'Thermodynamics',
+q:`<p>Use the thermodynamic data below for the given reaction to determine the temperature range at which the equilibrium constant K &gt; 1.</p>${rx('CO₂(g) + H₂(g) ⇌ CO(g) + H₂O(g)')}
+<div class="scroll-x"><table class="data"><tr><th></th><th>CO₂(g)</th><th>H₂(g)</th><th>CO(g)</th><th>H₂O(g)</th></tr>
+<tr><td>ΔH°<sub>f</sub> (kJ/mol)</td><td class="n">–393.5</td><td class="n">0</td><td class="n">–110.5</td><td class="n">–241.8</td></tr>
+<tr><td>S° (J/mol·K)</td><td class="n">213.7</td><td class="n">130.7</td><td class="n">197.7</td><td class="n">188.8</td></tr></table></div>`,
+o:['T &lt; 979 K','T &gt; 979 K','All temperatures','No temperatures'],a:1,
+e:`<p class="calc">ΔH°rxn = (−110.5 − 241.8) − (−393.5 + 0) = +41.2 kJ<br>ΔS°rxn = (197.7 + 188.8) − (213.7 + 130.7) = +42.1 J/K<br>K &gt; 1 needs ΔG° &lt; 0: ΔH − TΔS &lt; 0 → T &gt; 41,200 / 42.1 = 979 K</p><p>Both ΔH and ΔS are positive, so the reaction becomes spontaneous at high temperature.</p>`});
+
+Q.push({t:'Atoms & matter',
+q:`<p>Magnesium has three naturally occurring isotopes: <sup>24</sup>Mg (23.985 amu) with 78.99% abundance, <sup>25</sup>Mg (24.986 amu) with 10.00% abundance and a third with 11.01% abundance. If the average atomic mass of magnesium is 24.305 amu, calculate the mass of the third isotope.</p>`,
+o:['24.55 amu','23.75 amu','25.98 amu','26.37 amu'],a:2,
+e:`<p class="calc">24.305 = 0.7899(23.985) + 0.1000(24.986) + 0.1101(x)<br>24.305 = 18.946 + 2.499 + 0.1101x<br>x = 2.860 / 0.1101 = 25.98 amu</p>`});
+
+Q.push({t:'Atoms & matter',
+q:`<p>Determine the electron configuration for iron. Fe has ___ that is/are unpaired in its d orbitals.</p>`,
+o:['one electron','two electrons','three electrons','four electrons'],a:3,
+e:`<p>Fe is [Ar] 4s² 3d⁶. Six electrons fill five d orbitals by Hund's rule: one orbital gets a pair and the other four each hold a single electron, so <b>four</b> are unpaired.</p>`});
+
+Q.push({t:'Stoichiometry',
+q:`<p>Lead (II) carbonate (MM: 267.21 g/mol) decomposes to give lead (II) oxide (MM: 223.2 g/mol) and carbon dioxide according to the following balanced equation.</p>${rx('PbCO₃(s) → PbO(s) + CO₂(g)')}<p>In one experiment, the decomposition of 2.50 g of lead (II) carbonate produced 1.57 grams of lead (II) oxide. What was the percent yield of this reaction?</p>`,
+o:['75.2%','2.09%','24.8%','132%'],a:0,
+e:`<p class="calc">2.50 g / 267.21 = 0.009356 mol PbCO₃<br>Theoretical PbO = 0.009356 × 223.2 = 2.088 g<br>% yield = 1.57 / 2.088 × 100 = 75.2%</p>`});
+
+Q.push({t:'Bonding & IMFs',
+q:`<p>Which of the following is the shortest single bond?</p>`,
+o:['C-Cl','H-Cl','H-F','C-F'],a:2,
+e:`<p>Bond length tracks atomic size. H and F are the smallest atoms in the list, so H–F (about 92 pm) is shortest. For comparison: C–F ≈ 135 pm, H–Cl ≈ 127 pm, C–Cl ≈ 177 pm.</p>`});
+
+Q.push({t:'Bonding & IMFs',
+q:`<p>Based on intermolecular forces, which of the following should have the lowest boiling point?</p>`,
+o:['HF','NH<sub>3</sub>','N<sub>2</sub>','H<sub>2</sub>O'],a:2,
+e:`<p>HF, NH₃ and H₂O all hydrogen bond, which raises their boiling points. N₂ is nonpolar and has only London dispersion forces, so it boils lowest (about 77 K).</p>`});
+
+Q.push({t:'Atoms & matter',
+q:`<p>Which of the following is the best description of pure NH<sub>3</sub>?</p>`,
+o:['An element','A compound','A homogenous mixture of N and H','A heterogenous mixture of N and H'],a:1,
+e:`<p>Ammonia is a pure substance containing two elements chemically bonded in a fixed 1:3 ratio, which makes it a <b>compound</b>. It is not an element, and it is not a mixture of N and H.</p>`});
+
+Q.push({t:'Kinetics',
+q:`<p>The flashing of fireflies is the result of a chemical reaction, and the rate of flashing can be described by the Arrhenius equation. A certain batch of fireflies were observed to flash with a rate constant of 16.0 min<sup>-1</sup> at 25 °C and with a rate constant of 5.5 min<sup>-1</sup> at 15 °C. Use these data to find the apparent activation energy for the reaction that causes the flies to flash.</p>`,
+o:['–76 kJ/mol','76 kJ/mol','76000 kJ/mol','–76000 kJ/mol'],a:1,
+e:`<p class="calc">ln(k₂/k₁) = (E<sub>a</sub>/R)(1/T₁ − 1/T₂), with T₁ = 288.15 K, T₂ = 298.15 K<br>ln(16.0/5.5) = 1.068<br>1/288.15 − 1/298.15 = 1.164×10⁻⁴ K⁻¹<br>E<sub>a</sub> = 1.068 × 8.314 / 1.164×10⁻⁴ = 7.6×10⁴ J/mol = 76 kJ/mol</p><p>E<sub>a</sub> is positive, and 76000 kJ/mol would be a unit slip (J vs kJ).</p>`});
+
+Q.push({t:'Kinetics',
+q:`<p>A substance undergoes first-order decomposition. After 40.0 min at 500 °C, only 12.5% of the original sample remains. What is the half-life of the reaction at 500 °C?</p>`,
+o:['13.3 min','20.0 min','40.0 min','120.0 min'],a:0,
+e:`<p>12.5% = (½)³, so three half-lives have passed: t½ = 40.0 min / 3 = 13.3 min. (Check with ln: k = ln(1/0.125)/40.0 = 0.0520 min⁻¹, t½ = 0.693/0.0520 = 13.3 min.)</p>`});
+
+Q.push({t:'Equilibrium',
+q:`<p>An ammonia reactor that performs the balanced reaction below is initially filled with 50 atm of N<sub>2</sub> and H<sub>2</sub> and 200 atm of NH<sub>3</sub> gases. After equilibrium is reached (temperature stays constant), the equilibrium partial pressure of NH<sub>3</sub> is 196.3 atm. Determine K<sub>p</sub> for the reaction.</p>${rx('2 NH₃(g) ⇌ N₂(g) + 3 H₂(g)')}`,
+o:['K<sub>p</sub> = 216','K<sub>p</sub> = 0.00434','K<sub>p</sub> = 231','K<sub>p</sub> = 0.00463'],a:2,
+e:`<p>NH₃ fell by 3.7 atm, so 2x = 3.7 and x = 1.85 atm.</p><p class="calc">P(N₂) = 50 + 1.85 = 51.85 atm<br>P(H₂) = 50 + 3(1.85) = 55.55 atm<br>K<sub>p</sub> = (51.85)(55.55)³ / (196.3)² = 231</p>`});
+
+Q.push({t:'Kinetics',
+q:`<p>Ammonia can also react with oxygen. When it does, it produces nitric oxide and water according to the balanced reaction below.</p>${rx('4 NH₃(g) + 5 O₂(g) → 4 NO(g) + 6 H₂O(g)')}<p>If ammonia is consumed in an experiment at a rate of 4.23 × 10<sup>–4</sup> M/s, at what rate is water vapor produced?</p>`,
+o:['5.29 × 10<sup>–4</sup> M/s','4.23 × 10<sup>–4</sup> M/s','6.35 × 10<sup>–4</sup> M/s','2.54 × 10<sup>–3</sup> M/s'],a:2,
+e:`<p>Rates scale with the coefficients: rate(H₂O) = (6/4) × 4.23×10⁻⁴ M/s = 6.35×10⁻⁴ M/s.</p>`});
+
+Q.push({t:'Equilibrium',
+q:`<p>Reactions 1 and 2 have been determined to have the following equilibrium constants.</p>${rx('(1) A(g) ⇌ 2 B(g) + 2 C(g)     K = 2.9 × 10⁻⁴\n(2) 2 D(g) ⇌ B(g) + E(g)        K = 5.7 × 10⁻⁶')}<p>Using the equilibrium constant values above, determine the equilibrium constant value for the following reaction, Reaction 3.</p>${rx('(3) 2 C(g) + 4 D(g) ⇌ 2 E(g) + A(g)     K = ?')}`,
+o:['K = –3.0 × 10<sup>–9</sup>','K = 1.1 × 10<sup>–7</sup>','K = 9.4 × 10<sup>–15</sup>','K = 0.039'],a:1,
+e:`<p>Reverse reaction 1 (K → 1/K) and double reaction 2 (K → K²), then add:</p><p class="calc">2B + 2C ⇌ A         K = 1/(2.9×10⁻⁴)<br>4D ⇌ 2B + 2E         K = (5.7×10⁻⁶)²<br>2C + 4D ⇌ A + 2E    K = (5.7×10⁻⁶)² / 2.9×10⁻⁴ = 1.1×10⁻⁷</p><p>An equilibrium constant is never negative, which rules out a.</p>`});
+
+Q.push({t:'Atoms & matter',
+q:`<p>Which of the following sets of quantum numbers (<i>n</i>, <i>l</i>, <i>m<sub>l</sub></i>, <i>m<sub>s</sub></i>) could represent the highest energy electron in zinc (atomic number 30)?</p>`,
+o:['3, 2, –1, +1/2','3, 1, +1, –1/2','3, 2, –3, +1/2','3, 3, 0, –1/2'],a:0,
+e:`<p>Zinc is [Ar] 4s² 3d¹⁰, so its highest-energy electron is a 3d electron: n = 3, l = 2, and m<sub>l</sub> can be −2 to +2. Choice a) fits. b) describes a 3p electron, c) has m<sub>l</sub> = −3 (not allowed for l = 2), and d) has l = n (l must be less than n).</p>`});
+
+Q.push({t:'Bonding & IMFs',
+q:`<p>Consider the Lewis structure shown. Is this a neutral compound (overall charge of zero) or a polyatomic ion? What is its charge?</p>`,
+fig:F39,
+o:['–2','–1','0','+1'],a:1,
+e:`<p>Formal charges (valence e⁻ − lone-pair e⁻ − bonds):</p><p class="calc">I: 7 − 2 − 5 = 0<br>Each double-bonded O: 6 − 4 − 2 = 0<br>Single-bonded O: 6 − 6 − 1 = −1<br>Total = −1</p><p>This is the iodate ion, IO₃⁻.</p>`});
+
+Q.push({t:'Thermodynamics',
+q:`<p>Calculate the Gibb's Free Energy of formation (ΔG°<sub>f</sub>) for CO(g) given the reaction below and the ΔG°<sub>f</sub> of Ni(CO)<sub>4</sub>(g) = –587.4 kJ/mol.</p>${rx('Ni(s) + 4 CO(g) → Ni(CO)₄(g)     ΔG°rxn = −38.77 kJ')}`,
+o:['–38.77 kJ/mol','–94.31 kJ/mol','–137.2 kJ/mol','–587.4 kJ/mol'],a:2,
+e:`<p>Ni(s) is an element in its standard state, so ΔG°<sub>f</sub> = 0.</p><p class="calc">ΔG°rxn = ΔG°f[Ni(CO)₄] − 4 ΔG°f[CO]<br>−38.77 = −587.4 − 4 ΔG°f[CO]<br>ΔG°f[CO] = (−587.4 + 38.77) / 4 = −137.2 kJ/mol</p>`});
+
+Q.push({t:'Thermochemistry',
+q:`<p>In which case is heat (<i>q</i>) added to the system?</p>`,
+o:['ΔE = –54 J, w = 41 J','ΔE = –32 J, w = -17 J','ΔE = –32 J, w = -64 J','None of these'],a:2,
+e:`<p>Use ΔE = q + w, so q = ΔE − w:</p><p class="calc">a) −54 − 41 = −95 J (heat released)<br>b) −32 − (−17) = −15 J (heat released)<br>c) −32 − (−64) = +32 J (heat added)</p>`});
+
+Q.push({t:'Thermochemistry',
+q:`<p>The specific heat of gold is 0.130 J/g°C and that of copper is 0.385 J/g°C. Suppose that we heat both a 10-g sample of gold and a 10-g sample of copper to 75 °C and then drop them into identical beakers containing 100.0 mL of cold water at 15 °C. When each beaker reaches thermal equilibrium, which of the following will be true?</p>`,
+o:['Both beakers will be at the same temperature, less than 15 °C.','Both beakers will be at the same temperature, greater than 75 °C.','The beaker with the copper sample in it will be at a higher temperature.','The beaker with the gold sample in it will be at a higher temperature.'],a:2,
+e:`<p>Copper has the larger specific heat, so a 10 g piece of copper at 75 °C holds roughly three times as much heat above 15 °C as gold does (0.385 vs 0.130 J/g°C). It hands more energy to the water, so the copper beaker ends warmer. Both end between 15 °C and 75 °C.</p>`});
+
+Q.push({t:'Kinetics',
+q:`<p>A reaction A → B follows the rate law: Rate = 5.0 × 10<sup>–3</sup> M/s. A plot of which of the following would be most linear for this reaction?</p>`,
+o:['1/[A] versus time at constant temperature','ln[A] versus time at constant temperature','[A] versus time at constant temperature','None of the above'],a:2,
+e:`<p>The rate does not depend on [A] at all, so the reaction is zero order. For zero order, [A]<sub>t</sub> = [A]₀ − kt, so a plot of [A] vs time is a straight line with slope −k.</p>`});
+
+Q.push({t:'Kinetics',
+q:`<p>A particular reaction X → Y has an activation energy of 86 kJ and a ΔH of 24 kJ. Which of the following statements is true?</p>`,
+o:['A catalyzed version of X → Y may have an activation energy of 110 kJ','The reverse reaction Y → X is endothermic','The activation energy of the reverse reaction Y → X is 110 kJ','The activation energy of the reverse reaction Y → X is 62 kJ'],a:3,
+e:`<p>E<sub>a</sub>(reverse) = E<sub>a</sub>(forward) − ΔH = 86 − 24 = 62 kJ. Because the forward reaction is endothermic (+24 kJ), the reverse is exothermic (b is false). A catalyst lowers the barrier, so 110 kJ is not possible (a is false).</p>`});
+
+Q.push({t:'Equilibrium',
+q:`<p>The following equilibrium is established in a closed container:</p>${rx('C(s) + O₂(g) ⇌ CO₂(g)     ΔH° = −393 kJ')}<p>Which of the following disturbances to the system will create more CO<sub>2</sub>(g)?</p>`,
+o:['Decreasing the pressure of O<sub>2</sub>(g)','Adding more C(s)','Heating the reaction','Increasing the pressure of O<sub>2</sub>(g)'],a:3,
+e:`<p>Le Châtelier: adding reactant (more O₂ pressure) shifts the equilibrium right and makes more CO₂. Removing O₂ shifts it left, adding a pure solid changes nothing, and heating an exothermic reaction shifts it left.</p>`});
+
+/* ---------- reference sheet data (from the back of the booklet) ---------- */
+const ELEMS="H:1.00794,He:4.003,Li:6.941,Be:9.012182,B:10.811,C:12.0107,N:14.00674,O:15.9994,F:18.9984032,Ne:20.1797,Na:22.989770,Mg:24.3050,Al:26.981538,Si:28.0855,P:30.973761,S:32.066,Cl:35.4527,Ar:39.948,K:39.0983,Ca:40.078,Sc:44.955910,Ti:47.867,V:50.9415,Cr:51.9961,Mn:54.938049,Fe:55.845,Co:58.933200,Ni:58.6934,Cu:63.546,Zn:65.39,Ga:69.723,Ge:72.61,As:74.92160,Se:78.96,Br:79.904,Kr:83.80,Rb:85.4678,Sr:87.62,Y:88.90585,Zr:91.224,Nb:92.90638,Mo:95.94,Tc:(98),Ru:101.07,Rh:102.90550,Pd:106.42,Ag:107.8682,Cd:112.411,In:114.818,Sn:118.710,Sb:121.760,Te:127.60,I:126.90447,Xe:131.29,Cs:132.90545,Ba:137.327,La:138.9055,Ce:140.116,Pr:140.90765,Nd:144.24,Pm:(145),Sm:150.36,Eu:151.964,Gd:157.25,Tb:158.92534,Dy:162.50,Ho:164.93032,Er:167.26,Tm:168.93421,Yb:173.04,Lu:174.967,Hf:178.49,Ta:180.9479,W:183.84,Re:186.207,Os:190.23,Ir:192.217,Pt:195.078,Au:196.96655,Hg:200.59,Tl:204.3833,Pb:207.2,Bi:208.98038,Po:(209),At:(210),Rn:(222),Fr:(223),Ra:(226),Ac:(227),Th:232.0381,Pa:231.03588,U:238.0289,Np:(237),Pu:(244),Am:(243),Cm:(247),Bk:(247),Cf:(251),Es:(252),Fm:(257),Md:(258),No:(259),Lr:(262),Rf:(261),Db:(262),Sg:(263),Bh:(262),Hs:(265),Mt:(266),Ds:(269),Rg:(272),Cn:(277),Nh:(286),Fl:(289),Mc:(289),Lv:(293),Ts:(294),Og:(294)".split(',');
+/* ---------- app logic ---------- */
+const $=id=>document.getElementById(id);
+const LET=['A','B','C','D'];
+const N=Q.length, PTS=250/N, EXAM_SECS=7200;
+let S=null;
+
+function show(id){['start','quiz','results'].forEach(s=>{$(s).hidden=(s!==id)});window.scrollTo(0,0);}
+const mmss=s=>{const m=Math.floor(s/60),x=s%60;return String(m).padStart(2,'0')+':'+String(x).padStart(2,'0');};
+
+/* topic tags on the start screen */
+(function(){const c={};Q.forEach(q=>c[q.t]=(c[q.t]||0)+1);
+  $('topicTags').innerHTML=Object.keys(c).map(k=>`<span class="tag">${k} · ${c[k]}</span>`).join('');})();
+
+function start(mode,idxs){
+  if(S&&S.tick)clearInterval(S.tick);
+  S={mode,order:idxs||Q.map((_,i)=>i),ans:{},rev:{},flag:{},cur:0,t0:Date.now(),done:false,tick:null,filter:'all',padData:null};
+  $('timer').hidden=(mode!=='exam');$('progress').hidden=false;
+  if(mode==='exam'){
+    const end=S.t0+EXAM_SECS*1000;
+    const upd=()=>{const left=Math.max(0,Math.round((end-Date.now())/1000));
+      $('timer').textContent='⏱ '+mmss(left);$('timer').classList.toggle('warn',left<600);
+      if(left<=0)finish(true);};
+    upd();S.tick=setInterval(upd,1000);
+  }
+  $('confirmBox').hidden=true;
+  show('quiz');renderAll();
+}
+
+function renderAll(){renderQ();renderNav();renderStats();}
+
+function renderStats(){
+  const n=S.order.length;let answered=0,right=0;
+  S.order.forEach(qi=>{if(S.ans[qi]!==undefined){answered++;if(S.ans[qi]===Q[qi].a)right++;}});
+  $('progress').textContent=`Answered ${answered}/${n}`;
+  $('scoreLive').textContent=S.mode==='practice'?(answered?`${right} of ${answered} correct so far`:'Pick an answer to see feedback right away.'):`${answered} of ${n} bubbled in. Click a chosen answer again to clear it.`;
+  $('finishBtn').textContent=S.mode==='practice'?'Finish and see results':'Submit exam';
+  $('legend').innerHTML=S.mode==='practice'
+    ?'<span><i class="c"></i>Correct</span><span><i class="w"></i>Wrong</span><span><i class="f"></i>Flagged</span>'
+    :'<span><i class="a"></i>Answered</span><span><i class="f"></i>Flagged</span>';
+}
+
+function renderNav(){
+  $('navgrid').innerHTML=S.order.map((qi,p)=>{
+    const a=S.ans[qi];let c='nb';
+    if(a!==undefined)c+=S.mode==='practice'?(a===Q[qi].a?' correct':' wrong'):' answered';
+    if(S.flag[qi])c+=' flag';if(p===S.cur)c+=' current';
+    const st=a===undefined?'unanswered':(S.mode==='practice'?(a===Q[qi].a?'correct':'wrong'):'answered');
+    return `<button type="button" class="${c}" data-go="${p}" aria-label="Question ${p+1}, ${st}${S.flag[qi]?', flagged':''}"${p===S.cur?' aria-current="true"':''}>${p+1}</button>`;
+  }).join('');
+}
+
+const PAD_HTML=`<div class="pad"><canvas id="pad" width="600" height="400" aria-label="Sketch pad for the phase diagram"></canvas>
+<div class="row"><span>Sketch pad (not graded). Mark the triple point and critical point.</span><button class="btn sm" id="padClear" type="button">Clear</button></div></div>`;
+
+function renderQ(){
+  const qi=S.order[S.cur],q=Q[qi],a=S.ans[qi],rev=S.mode==='practice'&&S.rev[qi];
+  const fl=!!S.flag[qi];
+  let h=`<div class="qhead"><span class="qnum">Question <b>${S.cur+1}</b> of ${S.order.length}${S.order.length!==N?` · original #${qi+1}`:''}</span>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="tag">${q.t}</span>
+    <button type="button" class="btn sm${fl?' flagon':''}" data-act="flag" aria-pressed="${fl}">${fl?'Flagged':'Flag for review'}</button></div></div>`;
+  h+=`<div class="qtext">${q.q}</div>`;
+  if(q.fig)h+=`<div class="fig">${q.fig}</div>`;
+  if(q.pad)h+=PAD_HTML;
+  if(q.qtail)h+=`<div class="qtext">${q.qtail}</div>`;
+  h+='<div class="opts" role="group" aria-label="Answer choices">'+q.o.map((o,i)=>{
+    let c='opt';
+    if(rev){if(i===q.a)c+=' ok';else if(i===a)c+=' no';}else if(a===i)c+=' sel';
+    return `<button type="button" class="${c}" data-opt="${i}"${rev?' disabled':''} aria-pressed="${a===i}"><span class="bubble">${LET[i]}</span><span class="ot">${o}</span></button>`;
+  }).join('')+'</div>';
+  if(rev){const ok=a===q.a;
+    h+=`<div class="fb ${ok?'ok':'no'}" role="status"><h3>${ok?'Correct':'Not quite. The answer is '+LET[q.a]+'.'}</h3>${q.efig?`<div class="fig">${q.efig}</div>`:''}${q.e}</div>`;}
+  h+=`<div class="ctrls"><div class="grp"><button type="button" class="btn" data-act="prev"${S.cur===0?' disabled':''}>← Previous</button>
+    <button type="button" class="btn primary" data-act="next"${S.cur===S.order.length-1?' disabled':''}>Next →</button></div></div>
+    <p class="hint">Keys: <kbd>A</kbd>–<kbd>D</kbd> choose · <kbd>←</kbd> <kbd>→</kbd> move · <kbd>F</kbd> flag</p>`;
+  $('qcard').innerHTML=h;
+  if(q.pad)initPad();
+}
+
+function initPad(){
+  const c=$('pad');if(!c)return;const x=c.getContext('2d');
+  const ink=getComputedStyle(document.body).color;
+  x.lineCap='round';x.lineJoin='round';
+  const axes=()=>{x.strokeStyle=ink;x.fillStyle=ink;x.globalAlpha=.55;x.lineWidth=1.5;x.beginPath();x.moveTo(50,16);x.lineTo(50,356);x.lineTo(584,356);x.stroke();
+    x.globalAlpha=1;x.font='14px IBM Plex Sans, sans-serif';x.fillText('P (atm)',8,14);x.fillText('T (K)',540,380);};
+  if(S.padData){const im=new Image();im.onload=()=>x.drawImage(im,0,0);im.src=S.padData;}else axes();
+  let d=false,lx=0,ly=0;
+  const pos=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height];};
+  c.addEventListener('pointerdown',e=>{d=true;[lx,ly]=pos(e);try{c.setPointerCapture(e.pointerId)}catch(_){}});
+  c.addEventListener('pointermove',e=>{if(!d)return;const[px,py]=pos(e);x.strokeStyle=ink;x.lineWidth=2.2;x.beginPath();x.moveTo(lx,ly);x.lineTo(px,py);x.stroke();lx=px;ly=py;});
+  const up=()=>{if(d){d=false;try{S.padData=c.toDataURL()}catch(_){}}};
+  c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);
+  $('padClear').onclick=()=>{x.clearRect(0,0,c.width,c.height);axes();try{S.padData=c.toDataURL()}catch(_){}};
+}
+
+function choose(i){
+  if(!S||S.done)return;const qi=S.order[S.cur];
+  if(S.mode==='practice'){if(S.rev[qi])return;S.ans[qi]=i;S.rev[qi]=true;}
+  else{if(S.ans[qi]===i)delete S.ans[qi];else S.ans[qi]=i;}
+  renderAll();
+}
+function go(p){
+  if(p<0||p>=S.order.length)return;S.cur=p;$('confirmBox').hidden=true;renderAll();
+  const r=$('qcard').getBoundingClientRect();if(r.top<70)window.scrollTo({top:window.scrollY+r.top-84});
+}
+function toggleFlag(){const qi=S.order[S.cur];if(S.flag[qi])delete S.flag[qi];else S.flag[qi]=true;renderAll();}
+
+$('qcard').addEventListener('click',e=>{
+  const o=e.target.closest('[data-opt]');if(o){choose(+o.dataset.opt);return;}
+  const b=e.target.closest('[data-act]');if(!b)return;
+  if(b.dataset.act==='prev')go(S.cur-1);else if(b.dataset.act==='next')go(S.cur+1);else if(b.dataset.act==='flag')toggleFlag();
+});
+$('navgrid').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(+b.dataset.go);});
+
+$('finishBtn').onclick=()=>{
+  const un=S.order.filter(qi=>S.ans[qi]===undefined).length;
+  $('confirmMsg').textContent=un?`${un} question${un>1?'s are':' is'} still unanswered and will count as wrong. Finish anyway?`:'Every question has an answer. Finish now?';
+  $('confirmBox').hidden=false;
+};
+$('confirmNo').onclick=()=>{$('confirmBox').hidden=true;};
+$('confirmYes').onclick=()=>finish(false);
+$('btnPractice').onclick=()=>start('practice');
+$('btnExam').onclick=()=>start('exam');
+
+document.addEventListener('keydown',e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  if(e.key==='Escape'&&!$('ref').hidden){closeRef();return;}
+  if(!S||S.done||$('quiz').hidden||!$('ref').hidden)return;
+  const k=e.key.toLowerCase(),ix='abcd'.indexOf(k),n=['1','2','3','4'].indexOf(k);
+  if(ix>-1||n>-1){choose(ix>-1?ix:n);}
+  else if(e.key==='ArrowRight')go(S.cur+1);
+  else if(e.key==='ArrowLeft')go(S.cur-1);
+  else if(k==='f')toggleFlag();
+});
+
+/* ---------- results ---------- */
+function finish(auto){
+  if(S.tick){clearInterval(S.tick);S.tick=null;}
+  S.done=true;S.elapsed=Math.min(EXAM_SECS,Math.round((Date.now()-S.t0)/1000));S.auto=!!auto;
+  $('timer').hidden=true;$('progress').hidden=true;
+  renderResults();show('results');
+}
+function renderResults(){
+  const n=S.order.length;
+  const rows=S.order.map(qi=>({qi,a:S.ans[qi],ok:S.ans[qi]===Q[qi].a,skip:S.ans[qi]===undefined,fl:!!S.flag[qi]}));
+  const right=rows.filter(r=>r.ok).length,pct=Math.round(right/n*100);
+  const topics={};rows.forEach(r=>{const t=Q[r.qi].t;(topics[t]=topics[t]||{r:0,n:0});topics[t].n++;if(r.ok)topics[t].r++;});
+  const tl=Object.keys(topics).map(k=>({k,...topics[k],p:topics[k].r/topics[k].n})).sort((a,b)=>a.p-b.p||b.n-a.n);
+  const weak=tl.filter(t=>t.p<1).slice(0,2);
+  const full=n===N;
+  const missed=rows.filter(r=>!r.ok).map(r=>r.qi);
+  let h=`<div class="res-top"><div class="panel"><span class="eyebrow">${S.mode==='exam'?'Exam mode':'Practice mode'}${S.auto?' · time expired':''}</span>
+    <div class="bigscore">${right}<small> / ${n}</small></div>
+    <p class="sub">${pct}%${full?` · about ${Math.round(right*PTS)} of 250 points (${PTS.toFixed(2)} each)`:''}</p>
+    <p class="sub">${S.mode==='exam'?'Time used: '+mmss(S.elapsed):'Time spent: '+mmss(S.elapsed)}</p>
+    <p class="sub" style="margin-top:10px">${weak.length?'Review first: '+weak.map(t=>`<b>${t.k}</b> (${t.r}/${t.n})`).join(', ')+'.':'Every topic is fully correct. Nice work.'}</p></div>
+    <div class="panel"><span class="eyebrow">By topic, weakest first</span><div class="bars">${tl.map(t=>`<div class="bar"><div class="l"><span>${t.k}</span><span>${t.r}/${t.n}</span></div><div class="t"><div class="f ${t.p<.6?'lo':t.p>=.8?'hi':''}" style="width:${Math.round(t.p*100)}%"></div></div></div>`).join('')}</div></div></div>
+    <div class="res-act">${missed.length?`<button class="btn primary" id="rRetry" type="button">Practice the ${missed.length} I missed</button>`:''}
+    <button class="btn" id="rExam" type="button">Retake as timed exam</button><button class="btn" id="rHome" type="button">Back to start</button></div>`;
+  const cnt={all:n,missed:rows.filter(r=>!r.ok&&!r.skip).length,flag:rows.filter(r=>r.fl).length,skip:rows.filter(r=>r.skip).length};
+  const tabs=[['all','All'],['missed','Missed'],['flag','Flagged'],['skip','Unanswered']];
+  h+=`<div class="tabs" role="group" aria-label="Filter review">${tabs.map(([k,l])=>`<button type="button" class="tab" data-f="${k}" aria-pressed="${S.filter===k}">${l} (${cnt[k]})</button>`).join('')}</div><div id="rvList"></div>`;
+  $('resBody').innerHTML=h;
+  const list=()=>{
+    const f=S.filter;const sel=rows.filter(r=>f==='all'||(f==='missed'&&!r.ok&&!r.skip)||(f==='flag'&&r.fl)||(f==='skip'&&r.skip));
+    $('rvList').innerHTML=sel.length?sel.map(r=>{
+      const q=Q[r.qi],cls=r.ok?'ok':(r.skip?'skip':'no');
+      return `<article class="rv ${cls}"><span class="eyebrow">Question ${r.qi+1} · ${q.t}${r.fl?' · flagged':''}</span>
+        <div class="qtext" style="margin-top:6px">${q.q}</div>${q.fig?`<div class="fig">${q.fig}</div>`:''}${q.qtail?`<div class="qtext">${q.qtail}</div>`:''}
+        <div class="ans"><span>Your answer: ${r.skip?'<b>none</b>':'<b>'+LET[r.a]+'</b> '+(q.o[r.a].startsWith('<svg')?q.o[r.a]:q.o[r.a])}</span><span>Correct: <b>${LET[q.a]}</b> ${q.o[q.a]}</span></div>
+        <div class="fb ${r.ok?'ok':'no'}">${q.efig?`<div class="fig">${q.efig}</div>`:''}${q.e}</div></article>`;}).join(''):'<p class="empty">Nothing in this group.</p>';
+  };
+  list();
+  $('resBody').querySelectorAll('.tab').forEach(b=>b.onclick=()=>{S.filter=b.dataset.f;
+    $('resBody').querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));list();});
+  if($('rRetry'))$('rRetry').onclick=()=>start('practice',missed);
+  $('rExam').onclick=()=>start('exam');
+  $('rHome').onclick=()=>{$('timer').hidden=true;$('progress').hidden=true;show('start');};
+}
+
+/* ---------- reference sheet ---------- */
+const NONMETAL=[1,2,6,7,8,9,10,15,16,17,18,34,35,36,53,54,86],METALLOID=[5,14,32,33,51,52,85];
+function elPos(z){
+  if(z===1)return[1,1];if(z===2)return[1,18];
+  if(z<=4)return[2,z-2];if(z<=10)return[2,z+8];
+  if(z<=12)return[3,z-10];if(z<=18)return[3,z];
+  if(z<=36)return[4,z-18];if(z<=54)return[5,z-36];
+  if(z<=56)return[6,z-54];if(z===57)return[6,3];if(z<=71)return[9,z-55];if(z<=86)return[6,z-68];
+  if(z<=88)return[7,z-86];if(z===89)return[7,3];if(z<=103)return[10,z-87];return[7,z-100];
+}
+function ptHTML(){
+  let h='<div class="scroll-x"><div class="ptable">';
+  ELEMS.forEach((s,i)=>{const z=i+1,[sym,m]=s.split(':'),[r,c]=elPos(z);
+    const cl=NONMETAL.includes(z)?'nm':METALLOID.includes(z)?'ng':'mt';
+    h+=`<div class="el ${cl}" style="grid-row:${r};grid-column:${c}"><div class="z">${z}</div><div class="s">${sym}</div><div class="m">${m}</div></div>`;});
+  h+='<div style="grid-row:8;grid-column:1;height:6px"></div></div></div><p class="hint">Blue: nonmetals · yellow: metalloids · plain: metals. Atomic masses in g/mol.</p>';
+  return h;
+}
+const li=a=>'<ul>'+a.map(x=>`<li>${x}</li>`).join('')+'</ul>';
+function eqHTML(){return `<div class="refcols">
+ <div><h3>Constants</h3>${li(['N<sub>A</sub> = 6.022 × 10²³','R = 0.0821 atm·L/(mol·K)','R = 8.314 J/(mol·K)','c = 3.00 × 10⁸ m/s','h = 6.63 × 10⁻³⁴ J·s','C(H₂O, l) = 4.184 J/(g·°C)'])}
+ <h3 style="margin-top:14px">Conversions</h3>${li(['1 L = 1000 mL','1 atm = 760 mmHg = 760 torr','K = °C + 273.15','1 nm = 1 × 10⁻⁹ m','1 J = 1 kg·m²/s²'])}</div>
+ <div><h3>Gases, heat, thermodynamics</h3>${li(['PV = nRT','P₁V₁/(n₁T₁) = P₂V₂/(n₂T₂)','d = P(MM)/RT','χ<sub>i</sub> = n<sub>i</sub>/n<sub>tot</sub>','P<sub>i</sub> = χ<sub>i</sub>P<sub>tot</sub>','KE = (3/2)RT','v<sub>rms</sub> = √(3RT/MM)','rate A / rate B = √(MM<sub>B</sub>/MM<sub>A</sub>)','time A / time B = √(MM<sub>A</sub>/MM<sub>B</sub>)','q = mcΔT','q<sub>sys</sub> = −q<sub>surr</sub>','q<sub>sys</sub> = −(m<sub>H₂O</sub>C<sub>H₂O</sub>ΔT + C<sub>cal</sub>ΔT)','ΔH°rxn = Σn ΔH°f(products) − Σn ΔH°f(reactants)','ΔS°rxn = Σn S°(products) − Σn S°(reactants)','ΔS<sub>surr</sub> = −ΔH<sub>sys</sub>/T','ΔG = ΔH − TΔS','ΔG° = −RT ln K','ΔG = ΔG° + RT ln Q','ΔG°rxn = Σn ΔG°f(products) − Σn ΔG°f(reactants)','K<sub>p</sub> = K<sub>c</sub>(RT)<sup>Δn</sup>'])}</div>
+ <div><h3>Kinetics and light</h3>${li(['(1/a)Δ[A]/Δt = (1/b)Δ[B]/Δt','[A]<sub>t</sub> − [A]₀ = −kt','ln([A]<sub>t</sub>/[A]₀) = −kt','1/[A]<sub>t</sub> − 1/[A]₀ = kt','t<sub>½</sub> = ln 2 / k','ln(k₂/k₁) = (E<sub>a</sub>/R)(1/T₁ − 1/T₂)','c = λν','E<sub>photon</sub> = ΔE<sub>electron</sub> = hν','λ = h/mu','E<sub>photon</sub> = E<sub>binding</sub> + ½mu²'])}</div></div>`;}
+function solHTML(){return `<div class="refcols"><div class="scroll-x"><table class="data"><tr><th>Ion</th><th>Exceptions</th></tr>
+ <tr><th colspan="2">Usually soluble</th></tr>
+ <tr><td>Na⁺, K⁺, NH₄⁺</td><td>none</td></tr><tr><td>NO₃⁻, ClO₃⁻, ClO₄⁻, CH₃COO⁻</td><td>none</td></tr>
+ <tr><td>Cl⁻, Br⁻, I⁻</td><td>Ag⁺, Hg₂²⁺, Pb²⁺</td></tr><tr><td>F⁻</td><td>Mg²⁺, Ca²⁺, Sr²⁺, Ba²⁺, Pb²⁺</td></tr>
+ <tr><td>SO₄²⁻</td><td>Ag⁺, Hg₂²⁺, Pb²⁺, Ca²⁺, Sr²⁺, Ba²⁺</td></tr>
+ <tr><th colspan="2">Usually insoluble</th></tr>
+ <tr><td>OH⁻</td><td>Li⁺, Na⁺, K⁺, Rb⁺, Cs⁺, NH₄⁺, Sr²⁺, Ba²⁺</td></tr><tr><td>S²⁻</td><td>Na⁺, K⁺, NH₄⁺, Ba²⁺</td></tr>
+ <tr><td>CO₃²⁻, CrO₄²⁻, PO₄³⁻</td><td>Na⁺, K⁺, NH₄⁺</td></tr></table></div>
+ <div><h3>Polyatomic ions</h3>${li(['acetate CH₃COO⁻','ammonium NH₄⁺','carbonate CO₃²⁻','chlorate ClO₃⁻','cyanide CN⁻','hydroxide OH⁻','nitrate NO₃⁻','phosphate PO₄³⁻','sulfate SO₄²⁻'])}</div></div>`;}
+let refTab='pt';
+function renderRef(){
+  $('refBody').innerHTML=refTab==='pt'?ptHTML():refTab==='eq'?eqHTML():solHTML();
+  document.querySelectorAll('#refTabs .tab').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.t===refTab)));
+}
+function openRef(){$('ref').hidden=false;renderRef();$('refClose').focus();}
+function closeRef(){$('ref').hidden=true;$('refBtn').focus();}
+$('refBtn').onclick=openRef;$('refClose').onclick=closeRef;
+$('ref').addEventListener('click',e=>{if(e.target===$('ref'))closeRef();});
+document.querySelectorAll('#refTabs .tab').forEach(b=>b.onclick=()=>{refTab=b.dataset.t;renderRef();});
+
+</script>
+
+</body></html>
